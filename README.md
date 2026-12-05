@@ -46,13 +46,22 @@ The scripts in `paper/figs/` redraw the figures. To redraw them exactly they nee
 renders, icons) extracted from your own copy of the game, which is not distributed; the rendered figures are included as
 PNG, PDF and SVG, and the data shown in the panels is in `paper/figdata/`.
 
+Trained networks for the five original characters are attached to the
+[`weights-v1` release](https://github.com/void-echo/sls2-rl/releases/tag/weights-v1), one file per character, with
+their Ascension 10 win rates on 2,000 held-out seeds (73.0% to 76.8%) and checksums:
+
+```bash
+gh release download weights-v1 -R void-echo/sls2-rl -D weights
+python -m rl.evaluate --ckpt weights/spirezero-ironclad-v1.pt --greedy --ascension 10 --n_seeds 200
+```
+
 ## What is not here yet
 
 - The rule-reversion switches used for Figure 3 need the earlier versions of the changed cards, relics and rules.
   Those earlier rule bodies come from the game's own code and are not distributed; `engine/src/Sts2Headless/Revert/`
   holds the switch mechanism only, so reverts are inactive in this copy.
 - `paper/figdata/` holds the data shown in the figures. A few figure scripts still read intermediate result files that
-  are not included yet; these and the trained networks will be added on publication.
+  are not included yet; these will be added on publication. The Fool's network is not released yet.
 - A few unit tests in `rl/tests` compare against earlier commits of the development history and fail outside it.
 
 ## Citation
@@ -61,10 +70,11 @@ PNG, PDF and SVG, and the data shown in the panels is in `paper/figdata/`.
 @article{wang2026spirezero,
   title   = {What an RL agent relearns, retains and overlooks when its world is patched},
   author  = {Wang, Ding and Guo, Xingyu and Jin, Junru and Qiao, Jianbo and Wu, Shu and Liu, Qiang},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2611.37737},
+  url     = {https://arxiv.org/abs/2611.37737},
   year    = {2026}
 }
 ```
 
-The arXiv identifier will be added once it is assigned. Slay the Spire 2 is developed by Mega Crit; this project is
+Preprint: <https://arxiv.org/abs/2611.37737>. Slay the Spire 2 is developed by Mega Crit; this project is
 not affiliated with or endorsed by Mega Crit.
